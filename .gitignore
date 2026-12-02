@@ -1,0 +1,48 @@
+
+# Exclude ML application for now
+ml-service/
+
+# Node.js
+node_modules/
+dist/
+build/
+.npm/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python testing and cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Database and local data
+*.db
+*.sqlite3
+
+# Model and dataset files
+*.pt
+*.pth
+*.h5
+*.pkl
+*.joblib
+
+# Logs
+*.log
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
