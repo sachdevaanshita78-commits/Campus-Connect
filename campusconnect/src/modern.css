@@ -515,3 +515,84 @@ h4 {
   color: #ffffff !important;
   border-color: #7055d9 !important;
 }
+
+
+/* ==========================================
+   CAMPUS CONNECT - FINAL UI COLOR OVERRIDES
+   ========================================== */
+
+/* 1. BRANDING - DARK NAVIGATION TEXT */
+
+body .nav {
+  background: #ffffff !important;
+  color: #252344 !important;
+  border-bottom: 1px solid #e5e0f0 !important;
+}
+
+body .nav a,
+body .nav a:visited,
+body .nav span {
+  color: #302653 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+body .nav a:hover {
+  color: #6245c5 !important;
+}
+
+/* 2. STATISTICS - TOTAL EVENTS, SHOWING, MY RSVPS */
+
+body .container .stats .stat {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #252344 !important;
+  border: 1px solid #e3def0 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 6px 22px rgba(42, 30, 85, 0.08) !important;
+}
+
+body .container .stats .stat h2 {
+  color: #6245c5 !important;
+  font-size: 34px !important;
+  font-weight: 800 !important;
+}
+
+body .container .stats .stat p {
+  color: #494460 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+/* 3. EVENT FILTERS - ALL, TECH, CULTURAL, SPORTS */
+
+body .container .controls .chip {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #39334f !important;
+  border: 1px solid #ded8ed !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+body .container .controls .chip:hover {
+  background: #f0edff !important;
+  color: #6245c5 !important;
+  border-color: #a99ae2 !important;
+}
+
+body .container .controls .chip.active {
+  background: #7055d9 !important;
+  background-color: #7055d9 !important;
+  color: #ffffff !important;
+  border-color: #7055d9 !important;
+}
+
+/* 4. ENSURE STATISTICS AND FILTER TEXT IS VISIBLE */
+
+body .container .stats .stat *,
+body .container .controls .chip {
+  opacity: 1 !important;
+}
