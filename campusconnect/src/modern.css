@@ -631,3 +631,9 @@ body main.container h1 {
   opacity: 1 !important;
   font-weight: 800 !important;
 }
+.home-brand-title {
+  color: #160d2e !important;
+  -webkit-text-fill-color: #160d2e !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
