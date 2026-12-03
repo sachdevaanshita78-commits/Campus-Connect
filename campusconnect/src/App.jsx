@@ -23,7 +23,14 @@ export default function App() {
         {user ? (
           <>
             <span>Hi, {user.name} ({user.role})</span>
-            <button className='link-button' onClick={logout}>Logout</button>
+            <button className='link-button'
+  onClick={() => {
+    logout();
+    window.location.href = "/login";
+  }}
+>
+  Logout
+</button>
           </>
         ) : (
           <>
