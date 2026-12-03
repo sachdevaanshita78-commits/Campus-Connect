@@ -596,3 +596,30 @@ body .container .stats .stat *,
 body .container .controls .chip {
   opacity: 1 !important;
 }
+
+/* Fix Campus Connect logo and brand color */
+
+body .nav .brand,
+body .nav .brand a,
+body .nav .brand span,
+body .nav .logo,
+body .nav .logo span {
+  color: #292044 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #292044 !important;
+  font-weight: 800 !important;
+}
+
+/* If the brand is a heading */
+body .nav .brand h1,
+body .nav .brand h2,
+body .nav .brand h3 {
+  color: #292044 !important;
+  -webkit-text-fill-color: #292044 !important;
+}
+
+/* Brand hover */
+body .nav .brand:hover,
+body .nav .brand a:hover {
+  color: #6245c5 !important;
+}
