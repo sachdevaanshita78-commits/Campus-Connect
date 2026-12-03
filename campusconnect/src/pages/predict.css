@@ -975,3 +975,169 @@
     font-size: 8px;
   }
 }
+
+
+/* =========================================
+   CAMPUS CONNECT - LIGHTER NAVY THEME
+   Paste at the END of predict.css
+========================================= */
+
+.cc-predict {
+  color: #f3f2ff;
+}
+
+/* Main page atmosphere */
+.cc-predict {
+  background:
+    radial-gradient(ellipse at 12% 5%, rgba(104, 105, 220, .10), transparent 34%),
+    radial-gradient(ellipse at 90% 35%, rgba(75, 130, 220, .08), transparent 35%);
+}
+
+/* Hero - brighter navy and violet */
+.cc-predict .predict-hero {
+  background:
+    radial-gradient(circle at 82% 45%, rgba(160, 132, 255, .28), transparent 32%),
+    radial-gradient(circle at 15% 100%, rgba(65, 124, 220, .20), transparent 40%),
+    linear-gradient(115deg, #25294a 0%, #202c4d 55%, #29264c 100%);
+  border-color: rgba(173, 155, 255, .28);
+}
+
+/* Cards - blue tinted instead of black */
+.cc-predict .predict-stat,
+.cc-predict .predict-panel,
+.cc-predict .predict-how-card {
+  background: linear-gradient(
+    145deg,
+    rgba(34, 43, 69, .98),
+    rgba(27, 37, 62, .98)
+  );
+  border-color: rgba(161, 174, 224, .19);
+  box-shadow: 0 12px 30px rgba(7, 12, 28, .12);
+}
+
+/* Better hover effect */
+.cc-predict .predict-stat:hover,
+.cc-predict .predict-how-card:hover {
+  border-color: rgba(172, 145, 255, .48);
+  box-shadow: 0 12px 30px rgba(91, 81, 190, .13);
+}
+
+/* Input fields */
+.cc-predict .predict-input-wrap {
+  background: #202b46;
+  border-color: #3c4a6c;
+}
+
+.cc-predict .predict-input-wrap:focus-within {
+  background: #263251;
+  border-color: #ad91ff;
+  box-shadow: 0 0 0 3px rgba(173, 145, 255, .14);
+}
+
+.cc-predict .predict-input-wrap input {
+  color: #ffffff;
+}
+
+.cc-predict .predict-input-wrap input::placeholder {
+  color: #a1abc3;
+}
+
+/* Text contrast */
+.cc-predict .predict-subtitle,
+.cc-predict .predict-panel-heading p,
+.cc-predict .predict-empty > p,
+.cc-predict .predict-how-card p,
+.cc-predict .predict-field > p {
+  color: #b3bdd3;
+}
+
+.cc-predict .predict-field-heading label {
+  color: #f2f0ff;
+}
+
+.cc-predict .predict-stat small,
+.cc-predict .predict-stat p {
+  color: #aab6d0;
+}
+
+/* Brighter stat icons */
+.cc-predict .purple-icon {
+  background: rgba(160, 130, 255, .20);
+  color: #c6afff;
+}
+
+.cc-predict .blue-icon {
+  background: rgba(91, 166, 255, .19);
+  color: #9ccaff;
+}
+
+.cc-predict .pink-icon {
+  background: rgba(255, 139, 194, .17);
+  color: #ffb2d4;
+}
+
+.cc-predict .green-icon {
+  background: rgba(73, 220, 174, .17);
+  color: #8af0ca;
+}
+
+/* Result area */
+.cc-predict .predict-result-panel {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(126, 106, 220, .13), transparent 48%),
+    linear-gradient(145deg, #252d4b, #202b46);
+}
+
+.cc-predict .predict-probability-ring > div {
+  background: #26314e;
+}
+
+.cc-predict .predict-meter {
+  background: rgba(143, 155, 213, .07);
+  border-color: rgba(172, 184, 230, .18);
+}
+
+.cc-predict .predict-meter-track {
+  background: #3c4968;
+}
+
+.cc-predict .predict-result-details > div {
+  background: rgba(151, 163, 220, .07);
+  border-color: rgba(172, 184, 230, .17);
+}
+
+/* Empty state */
+.cc-predict .predict-empty-art > span {
+  background: linear-gradient(140deg, #8066d6, #477bc5);
+  box-shadow: 0 0 45px rgba(140, 106, 255, .28);
+}
+
+/* How it works */
+.cc-predict .predict-how-card > div {
+  background: linear-gradient(140deg, rgba(148, 112, 255, .23), rgba(75, 142, 232, .19));
+  color: #cbb8ff;
+}
+
+/* Stronger buttons */
+.cc-predict .predict-submit {
+  background: linear-gradient(105deg, #9875f5, #568ee9);
+  box-shadow: 0 8px 24px rgba(112, 105, 222, .24);
+}
+
+.cc-predict .predict-submit:hover:not(:disabled) {
+  filter: brightness(1.13);
+}
+
+/* Footer */
+.cc-predict .predict-footer {
+  border-color: rgba(161, 174, 224, .19);
+}
+
+/* Responsive safety */
+@media (max-width: 650px) {
+  .cc-predict .predict-hero {
+    background:
+      radial-gradient(circle at 90% 40%, rgba(160, 132, 255, .20), transparent 45%),
+      linear-gradient(115deg, #25294a, #202c4d);
+  }
+}
