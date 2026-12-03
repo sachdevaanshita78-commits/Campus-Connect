@@ -4,23 +4,79 @@ import cors from 'cors';
 import eventsRouter from './routes/events.js';
 import usersRouter from './routes/users.js';
 import authRouter from './routes/auth.js';
+import { pool } from './db/pool.js';
 
 const app = express();
 
-// Middleware
-app.use(cors());
+// Trust Render's reverse proxy
+app.set('trust proxy', 1);
+
+// Production CORS allowlist
+const allowedOrigins = (process.env.CORS_ORIGIN || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(cors({
+  origin: allowedOrigins.length ? allowedOrigins : true,
+  exposedHeaders: ['X-Total-Count', 'X-Cache'],
+}));
+
 app.use(express.json());
 
-app.use((req, res, next) => {
-  console.log(`${new Date().toISOString()} ${req.method} ${req.url}`);
-  next();
-});
+// Structured request logging
+if (process.env.NODE_ENV !== 'test' && process.env.LOG_REQUESTS !== 'off') {
+  app.use((req, res, next) => {
+    const start = Date.now();
 
-// Routes
+    res.on('finish', () => {
+      if (process.env.NODE_ENV === 'production') {
+        console.log(JSON.stringify({
+          timestamp: new Date().toISOString(),
+          method: req.method,
+          path: req.originalUrl,
+          status: res.statusCode,
+          duration_ms: Date.now() - start,
+        }));
+      } else {
+        console.log(
+          `${new Date().toISOString()} ${req.method} ${req.originalUrl}`
+        );
+      }
+    });
+
+    next();
+  });
+}
+
+// Root route
 app.get('/', (req, res) => {
   res.json({ message: 'CampusConnect API is running' });
 });
 
+// Render health check (does not depend on database)
+app.get('/healthz', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
+// Database health check
+app.get('/health', async (req, res) => {
+  try {
+    await pool.query('SELECT 1');
+
+    res.status(200).json({
+      status: 'ok',
+      database: 'connected'
+    });
+  } catch (error) {
+    res.status(503).json({
+      status: 'error',
+      database: 'disconnected'
+    });
+  }
+});
+
+// Application routes
 app.use('/auth', authRouter);
 app.use('/events', eventsRouter);
 app.use('/users', usersRouter);

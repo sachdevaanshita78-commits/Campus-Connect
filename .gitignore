@@ -1,7 +1,4 @@
 
-# Exclude ML application for now
-ml-service/
-
 # Node.js
 node_modules/
 dist/
@@ -27,11 +24,15 @@ env/
 .coverage
 htmlcov/
 
+# ML generated files
+ml-service/models/
+ml-service/predictions.jsonl
+
 # Database and local data
 *.db
 *.sqlite3
 
-# Model and dataset files
+# Model and dataset artifacts
 *.pt
 *.pth
 *.h5

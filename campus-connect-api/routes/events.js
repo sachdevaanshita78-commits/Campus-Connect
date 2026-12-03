@@ -4,7 +4,10 @@ import validateEvent from '../middleware/validateEvent.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 
 const router = Router();
+// In-memory cache: stores API responses for 30 seconds
+const eventsCache = new Map();
 
+const CACHE_DURATION = 30 * 1000;
 // One query that builds an event exactly as React expects it
 const SELECT_EVENTS = `
   SELECT e.id, e.title, e.club, e.category,
@@ -30,21 +33,76 @@ async function findEvent(id) {
   return result.rows[0];
 }
 
-// GET /events  (public)  optional filters: ?category=Tech&q=web
+// GET /events (public) optional filters: ?category=Tech&q=web
+// Pagination: ?page=1&limit=10
 router.get('/', async (req, res) => {
   const { category, q } = req.query;
+
+  // Create a unique cache key for this exact request
+const cacheKey = req.originalUrl;
+
+// Check whether a valid cached response exists
+const cached = eventsCache.get(cacheKey);
+
+if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
+  res.set('X-Cache', 'HIT');
+  return res.json(cached.data);
+}
+  // Pagination values
+  const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+  const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 10));
+  const offset = (page - 1) * limit;
+
   const conditions = [];
   const values = [];
+
+  // Category filter
   if (category) {
     values.push(category);
     conditions.push(`e.category = $${values.length}`);
   }
+
+  // Search filter
   if (q) {
     values.push(`%${q}%`);
     conditions.push(`e.title ILIKE $${values.length}`);
   }
-  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
-  const result = await pool.query(`${SELECT_EVENTS} ${where} GROUP BY e.id ORDER BY e.id`, values);
+
+  const where = conditions.length
+    ? `WHERE ${conditions.join(' AND ')}`
+    : '';
+
+  // Get total number of matching events
+  const countResult = await pool.query(
+    `SELECT COUNT(*)::int AS total FROM events e ${where}`,
+    values
+  );
+
+  const total = countResult.rows[0].total;
+
+  // Get only the events required for this page
+  const paginationValues = [...values, limit, offset];
+
+  const result = await pool.query(
+    `${SELECT_EVENTS}
+     ${where}
+     GROUP BY e.id
+     ORDER BY e.id
+     LIMIT $${values.length + 1}
+     OFFSET $${values.length + 2}`,
+    paginationValues
+  );
+
+  // Send total count in response header
+  res.set('X-Total-Count', String(total));
+  res.set('X-Cache', 'MISS');
+
+// Store the response in memory
+  eventsCache.set(cacheKey, {
+  data: result.rows,
+  timestamp: Date.now()
+  });
+
   res.json(result.rows);
 });
 
