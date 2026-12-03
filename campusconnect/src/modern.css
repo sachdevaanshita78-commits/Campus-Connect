@@ -623,3 +623,11 @@ body .nav .brand:hover,
 body .nav .brand a:hover {
   color: #6245c5 !important;
 }
+
+/* CampusConnect main branding heading */
+body main.container h1 {
+  color: #292044 !important;
+  -webkit-text-fill-color: #292044 !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
