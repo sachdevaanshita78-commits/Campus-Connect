@@ -599,3 +599,221 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =========================================
+   PLACEMENT PREDICTOR — LIGHT THEME FIX
+   ========================================= */
+
+.dashboard {
+  background: #f5f6ff !important;
+  color: #202443 !important;
+}
+
+.dashboard .main-content {
+  background: #f5f6ff !important;
+  color: #202443 !important;
+}
+
+.dashboard .sidebar {
+  background: #ffffff !important;
+  border-right: 1px solid #e8e8f3 !important;
+  color: #252747 !important;
+}
+
+.dashboard .brand h2,
+.dashboard .sidebar-help h3,
+.dashboard .profile h4,
+.dashboard .topbar h2,
+.dashboard .hero h1,
+.dashboard .panel-heading h2,
+.dashboard .how-heading h2,
+.dashboard .how-card h3 {
+  color: #24264a !important;
+}
+
+.dashboard .brand small,
+.dashboard .sidebar-label,
+.dashboard .nav-item,
+.dashboard .profile small,
+.dashboard .breadcrumb,
+.dashboard .topbar .breadcrumb,
+.dashboard .system-status {
+  color: #737895 !important;
+}
+
+.dashboard .nav-item.active {
+  color: #6946d6 !important;
+  background: #f0ebff !important;
+}
+
+.dashboard .nav-item:hover {
+  color: #6946d6 !important;
+  background: #f5f1ff !important;
+}
+
+.dashboard .topbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e8e8f3 !important;
+}
+
+.dashboard .hero {
+  background: linear-gradient(120deg, #eee9ff, #e8f2ff) !important;
+  border: 1px solid #e2ddfa !important;
+}
+
+.dashboard .hero h1 span {
+  background: linear-gradient(90deg, #7548dc, #347edb) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+.dashboard .hero-content > p,
+.dashboard .hero-tags span {
+  color: #646b89 !important;
+}
+
+.dashboard .hero-tags span {
+  background: #ffffff !important;
+  border: 1px solid #e8e5f5 !important;
+}
+
+.dashboard .floating-chip {
+  color: #6745c5 !important;
+  background: #ffffff !important;
+  border: 1px solid #e6e0fa !important;
+}
+
+.dashboard .stat-card,
+.dashboard .panel,
+.dashboard .how-card {
+  background: #ffffff !important;
+  color: #252747 !important;
+  border: 1px solid #e7e8f2 !important;
+  box-shadow: 0 8px 28px rgba(45, 48, 90, 0.055) !important;
+}
+
+.dashboard .stat-top,
+.dashboard .stat-card p,
+.dashboard .panel-heading p,
+.dashboard .field > small,
+.dashboard .field-heading > span,
+.dashboard .form-footnote,
+.dashboard .how-card p,
+.dashboard .how-heading > p {
+  color: #777d98 !important;
+}
+
+.dashboard .stat-card h3,
+.dashboard .field-heading label,
+.dashboard .panel-heading h2,
+.dashboard .empty-result h3,
+.dashboard .result-label h3,
+.dashboard .meter-heading,
+.dashboard .result-details strong {
+  color: #252747 !important;
+}
+
+.dashboard .input-wrapper {
+  background: #f8f9ff !important;
+  border: 1px solid #dfe2f0 !important;
+}
+
+.dashboard .input-wrapper:focus-within {
+  background: #ffffff !important;
+  border-color: #8965e8 !important;
+  box-shadow: 0 0 0 3px rgba(137, 101, 232, 0.12) !important;
+}
+
+.dashboard .input-wrapper input {
+  color: #252747 !important;
+  background: transparent !important;
+  -webkit-text-fill-color: #252747 !important;
+}
+
+.dashboard .input-wrapper input::placeholder {
+  color: #a0a5ba !important;
+  opacity: 1 !important;
+}
+
+.dashboard .input-icon,
+.dashboard .input-unit {
+  color: #8062d2 !important;
+}
+
+.dashboard .predict-button {
+  color: #ffffff !important;
+  background: linear-gradient(100deg, #7952df, #4388e5) !important;
+}
+
+.dashboard .empty-result p,
+.dashboard .result-label p,
+.dashboard .result-details span {
+  color: #777d98 !important;
+}
+
+.dashboard .empty-steps {
+  color: #505777 !important;
+}
+
+.dashboard .empty-steps span {
+  color: #7952df !important;
+}
+
+.dashboard .probability-inner {
+  background: #ffffff !important;
+}
+
+.dashboard .probability-inner strong {
+  color: #252747 !important;
+}
+
+.dashboard .probability-inner span {
+  color: #858ba4 !important;
+}
+
+.dashboard .meter-track {
+  background: #e9eaf4 !important;
+}
+
+.dashboard .result-meter {
+  color: #252747 !important;
+}
+
+.dashboard .result-details {
+  background: #f7f7fd !important;
+  border: 1px solid #ececf5 !important;
+}
+
+.dashboard .reset-button {
+  color: #6946d6 !important;
+  background: #f0ebff !important;
+}
+
+.dashboard .how-card {
+  background: #ffffff !important;
+}
+
+.dashboard .how-number {
+  color: #8060d5 !important;
+}
+
+.dashboard .how-icon,
+.dashboard .heading-icon {
+  color: #7952df !important;
+  background: #f0ebff !important;
+}
+
+.dashboard .sidebar-help {
+  background: #f4f0ff !important;
+  border: 1px solid #e8e0ff !important;
+}
+
+.dashboard .sidebar-help p {
+  color: #777d98 !important;
+}
+
+.dashboard .success-text {
+  color: #15966e !important;
+}
