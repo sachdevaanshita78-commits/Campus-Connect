@@ -1,5 +1,5 @@
 import { Routes, Route, Link } from 'react-router-dom';
-import Home from './pages/Home';
+import Home from '/pages/Home';
 import EventDetails from './pages/EventDetails';
 import CreateEvent from './pages/CreateEvent';
 import Login from './pages/Login';
