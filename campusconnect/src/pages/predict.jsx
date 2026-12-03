@@ -41,7 +41,7 @@ export default function Predict() {
     setError('');
     setResult(null);
 
-    if (Object.values(form).some((v) => v.trim() === '')) {
+    if (Object.values(form).some((value) => value.trim() === '')) {
       setError('Please fill in all the fields.');
       return;
     }
@@ -110,6 +110,8 @@ export default function Predict() {
 
   return (
     <main className="container predict-page">
+
+      {/* PAGE HEADING */}
       <div className="predict-heading">
         <div>
           <p className="predict-eyebrow">CAREER TOOLS</p>
@@ -119,9 +121,11 @@ export default function Predict() {
             performance and practical experience.
           </p>
         </div>
-        <span className="predict-tag">AI Powered</span>
+
+        <span className="predict-tag">✦ AI Powered</span>
       </div>
 
+      {/* INTRO BANNER */}
       <section className="predict-intro">
         <div>
           <span>YOUR NEXT STEP STARTS HERE</span>
@@ -131,10 +135,14 @@ export default function Predict() {
             model generate an estimated placement probability.
           </p>
         </div>
+
         <div className="predict-intro-icon">✦</div>
       </section>
 
+      {/* INPUT AND RESULT */}
       <section className="predict-grid">
+
+        {/* PROFILE FORM */}
         <div className="predict-card">
           <div className="predict-card-heading">
             <div>
@@ -145,6 +153,7 @@ export default function Predict() {
           </div>
 
           <form onSubmit={handleSubmit}>
+
             <div className="predict-field">
               <label htmlFor="cgpa">Academic CGPA</label>
               <input
@@ -162,7 +171,9 @@ export default function Predict() {
             </div>
 
             <div className="predict-field">
-              <label htmlFor="internships">Number of internships</label>
+              <label htmlFor="internships">
+                Number of internships
+              </label>
               <input
                 id="internships"
                 name="internships"
@@ -223,6 +234,7 @@ export default function Predict() {
           </form>
         </div>
 
+        {/* PREDICTION RESULTS */}
         <div className="predict-card predict-result-card">
           <div className="predict-card-heading">
             <div>
@@ -235,11 +247,14 @@ export default function Predict() {
           {!result ? (
             <div className="predict-empty">
               <div className="predict-empty-icon">✧</div>
+
               <h3>Ready to get started?</h3>
+
               <p>
                 Complete your profile and generate a prediction
                 to see your estimated placement probability.
               </p>
+
               <div className="predict-steps">
                 <p>01. Enter your profile details</p>
                 <p>02. Run the ML prediction</p>
@@ -248,6 +263,7 @@ export default function Predict() {
             </div>
           ) : (
             <div className="predict-result">
+
               <div
                 className="predict-score"
                 style={{
@@ -268,6 +284,7 @@ export default function Predict() {
                   <span>Placement probability</span>
                   <strong>{percent}%</strong>
                 </div>
+
                 <div className="predict-progress-track">
                   <div style={{ width: `${percent}%` }} />
                 </div>
@@ -278,6 +295,7 @@ export default function Predict() {
                   <small>Model version</small>
                   <strong>{result.model_version || 'N/A'}</strong>
                 </div>
+
                 <div>
                   <small>Analysis status</small>
                   <strong>Completed</strong>
@@ -299,19 +317,23 @@ export default function Predict() {
         </div>
       </section>
 
+      {/* HOW IT WORKS */}
       <section className="predict-how">
         <h2>How it works</h2>
+
         <div className="predict-how-grid">
           <article>
             <span>01</span>
             <h3>Enter your details</h3>
             <p>Provide your academic and technical profile.</p>
           </article>
+
           <article>
             <span>02</span>
             <h3>ML processing</h3>
             <p>Your information is processed by the trained model.</p>
           </article>
+
           <article>
             <span>03</span>
             <h3>View your insights</h3>
@@ -324,6 +346,7 @@ export default function Predict() {
         Predictions are experimental estimates and should not be
         treated as guaranteed placement outcomes.
       </p>
+
     </main>
   );
 }
