@@ -112,434 +112,396 @@ export default function Predict() {
     : 0;
 
   return (
-    <div className="dashboard">
+    <main className="container cc-predict">
 
-      {/* SIDEBAR */}
-      <aside className="sidebar">
-        <div className="brand">
-          <div className="brand-icon">N</div>
+      {/* PAGE HEADER */}
+      <section className="predict-heading">
+        <div>
+          <div className="predict-eyebrow">
+            <span className="predict-eyebrow-dot"></span>
+            CAMPUS CONNECT · AI CAREER TOOLS
+          </div>
+
+          <h1>
+            Placement <span>Predictor</span>
+          </h1>
+
+          <p className="predict-subtitle">
+            Discover your placement probability using your academic
+            performance, practical experience, projects and coding skills.
+          </p>
+        </div>
+
+        <div className="predict-status">
+          <span></span>
+          ML ENGINE
+          <strong>READY</strong>
+        </div>
+      </section>
+
+      {/* HERO */}
+      <section className="predict-hero">
+        <div className="predict-hero-content">
+          <span className="predict-hero-label">
+            ✦ AI-POWERED CAREER INSIGHTS
+          </span>
+
+          <h2>
+            Your potential.
+            <br />
+            <span>Backed by data.</span>
+          </h2>
+
+          <p>
+            Turn your academic and technical profile into meaningful
+            placement insights with our machine learning model.
+          </p>
+
+          <div className="predict-tags">
+            <span>Machine Learning</span>
+            <span>Instant Prediction</span>
+            <span>Data Driven</span>
+          </div>
+        </div>
+
+        <div className="predict-hero-art" aria-hidden="true">
+          <div className="predict-orbit orbit-a"></div>
+          <div className="predict-orbit orbit-b"></div>
+          <div className="predict-orbit orbit-c"></div>
+
+          <div className="predict-ai-core">
+            <strong>AI</strong>
+            <small>ENGINE</small>
+          </div>
+
+          <span className="predict-float float-a">CGPA ↗</span>
+          <span className="predict-float float-b">ML ✦</span>
+          <span className="predict-float float-c">DATA</span>
+        </div>
+      </section>
+
+      {/* INPUT OVERVIEW */}
+      <section className="predict-stats">
+        <article className="predict-stat">
+          <span className="predict-stat-icon purple-icon">✦</span>
           <div>
-            <h2>NextStep<span>.</span></h2>
-            <small>AI CAREER INTELLIGENCE</small>
-          </div>
-        </div>
-
-        <div className="sidebar-section">
-          <p className="sidebar-label">WORKSPACE</p>
-
-          <a href="#overview" className="nav-item">
-            <span>◫</span>
-            Overview
-          </a>
-
-          <a href="#predict" className="nav-item active">
-            <span>✳</span>
-            Placement Predictor
-          </a>
-
-          <a href="#how-it-works" className="nav-item">
-            <span>⌘</span>
-            How it works
-          </a>
-        </div>
-
-        <div className="sidebar-bottom">
-          <div className="sidebar-help">
-            <div className="help-icon">✦</div>
-            <h3>Powered by AI</h3>
-            <p>Making career insights easier to understand.</p>
-          </div>
-
-          <div className="profile">
-            <div className="avatar">S</div>
-            <div>
-              <h4>Student Workspace</h4>
-              <small>Personal dashboard</small>
-            </div>
-            <span className="profile-dot"></span>
-          </div>
-        </div>
-      </aside>
-
-      {/* MAIN CONTENT */}
-      <main className="main-content">
-
-        {/* TOPBAR */}
-        <header className="topbar" id="overview">
-          <div>
-            <div className="breadcrumb">
-              Workspace <span>/</span> AI Predictor
-            </div>
-            <h2>Placement Intelligence</h2>
-          </div>
-
-          <div className="topbar-right">
-            <div className="system-status">
-              <span className="status-dot"></span>
-              ML ENGINE READY
-            </div>
-            <div className="top-avatar">S</div>
-          </div>
-        </header>
-
-        {/* INTRO */}
-        <section className="hero">
-          <div className="hero-content">
-            <div className="eyebrow">
-              <span>✦</span> AI-POWERED CAREER INSIGHTS
-            </div>
-
-            <h1>
-              Your potential,
-              <br />
-              <span>decoded by AI.</span>
-            </h1>
-
-            <p>
-              Explore your placement probability using your academic
-              performance, practical experience, projects and coding skills.
-            </p>
-
-            <div className="hero-tags">
-              <span>✦ Machine Learning</span>
-              <span>◈ Instant Prediction</span>
-              <span>⌁ Data Driven</span>
-            </div>
-          </div>
-
-          <div className="hero-visual">
-            <div className="orbit orbit-one"></div>
-            <div className="orbit orbit-two"></div>
-            <div className="orbit orbit-three"></div>
-            <div className="core">
-              <span>AI</span>
-              <small>ENGINE</small>
-            </div>
-            <div className="floating-chip chip-one">CGPA ↗</div>
-            <div className="floating-chip chip-two">ML ✦</div>
-            <div className="floating-chip chip-three">DATA</div>
-          </div>
-        </section>
-
-        {/* STATS */}
-        <section className="stats-grid">
-          <div className="stat-card">
-            <div className="stat-top">
-              <span>Academic Performance</span>
-              <span className="stat-icon purple">✦</span>
-            </div>
+            <small>ACADEMIC PERFORMANCE</small>
             <h3>CGPA</h3>
-            <p>Measured on a 10-point scale</p>
+            <p>Out of 10 points</p>
           </div>
+        </article>
 
-          <div className="stat-card">
-            <div className="stat-top">
-              <span>Practical Experience</span>
-              <span className="stat-icon blue">⌘</span>
-            </div>
+        <article className="predict-stat">
+          <span className="predict-stat-icon blue-icon">⌘</span>
+          <div>
+            <small>INDUSTRY EXPOSURE</small>
             <h3>Internships</h3>
-            <p>Real-world industry exposure</p>
+            <p>Practical experience</p>
           </div>
+        </article>
 
-          <div className="stat-card">
-            <div className="stat-top">
-              <span>Project Experience</span>
-              <span className="stat-icon pink">◈</span>
-            </div>
+        <article className="predict-stat">
+          <span className="predict-stat-icon pink-icon">◈</span>
+          <div>
+            <small>PROJECT EXPERIENCE</small>
             <h3>Projects</h3>
-            <p>Practical implementation skills</p>
+            <p>Technical implementation</p>
           </div>
+        </article>
 
-          <div className="stat-card">
-            <div className="stat-top">
-              <span>Technical Ability</span>
-              <span className="stat-icon green">⌁</span>
-            </div>
+        <article className="predict-stat">
+          <span className="predict-stat-icon green-icon">⌁</span>
+          <div>
+            <small>TECHNICAL ABILITY</small>
             <h3>Coding Score</h3>
-            <p>Measured out of 100</p>
+            <p>Out of 100 points</p>
           </div>
-        </section>
+        </article>
+      </section>
 
-        {/* PREDICTION AREA */}
-        <section className="workspace-grid" id="predict">
+      {/* PREDICTION WORKSPACE */}
+      <section className="predict-workspace">
 
-          {/* INPUT FORM */}
-          <div className="panel input-panel">
-            <div className="panel-heading">
-              <div>
-                <div className="section-kicker">01 / YOUR PROFILE</div>
-                <h2>Build your profile</h2>
-                <p>Enter your details to generate a prediction.</p>
-              </div>
-              <div className="heading-icon">✧</div>
+        {/* FORM */}
+        <article className="predict-panel">
+          <div className="predict-panel-heading">
+            <div>
+              <span className="predict-section-label">01 / YOUR PROFILE</span>
+              <h2>Build your profile</h2>
+              <p>Enter your details to generate a prediction.</p>
             </div>
-
-            <form onSubmit={handleSubmit}>
-
-              <div className="field">
-                <div className="field-heading">
-                  <label htmlFor="cgpa">Academic CGPA</label>
-                  <span>0 – 10</span>
-                </div>
-                <div className="input-wrapper">
-                  <span className="input-icon">✦</span>
-                  <input
-                    id="cgpa"
-                    type="number"
-                    name="cgpa"
-                    min="0"
-                    max="10"
-                    step="0.1"
-                    value={form.cgpa}
-                    onChange={handleChange}
-                    placeholder="Enter your CGPA"
-                    required
-                  />
-                  <span className="input-unit">/ 10</span>
-                </div>
-                <small>Your current academic performance</small>
-              </div>
-
-              <div className="field">
-                <div className="field-heading">
-                  <label htmlFor="internships">Internships</label>
-                  <span>WHOLE NUMBER</span>
-                </div>
-                <div className="input-wrapper">
-                  <span className="input-icon">⌘</span>
-                  <input
-                    id="internships"
-                    type="number"
-                    name="internships"
-                    min="0"
-                    step="1"
-                    value={form.internships}
-                    onChange={handleChange}
-                    placeholder="Number of internships"
-                    required
-                  />
-                  <span className="input-unit">COUNT</span>
-                </div>
-                <small>Completed internships and experience</small>
-              </div>
-
-              <div className="field">
-                <div className="field-heading">
-                  <label htmlFor="projects">Projects</label>
-                  <span>WHOLE NUMBER</span>
-                </div>
-                <div className="input-wrapper">
-                  <span className="input-icon">◈</span>
-                  <input
-                    id="projects"
-                    type="number"
-                    name="projects"
-                    min="0"
-                    step="1"
-                    value={form.projects}
-                    onChange={handleChange}
-                    placeholder="Number of projects"
-                    required
-                  />
-                  <span className="input-unit">COUNT</span>
-                </div>
-                <small>Technical and practical projects</small>
-              </div>
-
-              <div className="field">
-                <div className="field-heading">
-                  <label htmlFor="coding_score">Coding Score</label>
-                  <span>0 – 100</span>
-                </div>
-                <div className="input-wrapper">
-                  <span className="input-icon">⌁</span>
-                  <input
-                    id="coding_score"
-                    type="number"
-                    name="coding_score"
-                    min="0"
-                    max="100"
-                    step="1"
-                    value={form.coding_score}
-                    onChange={handleChange}
-                    placeholder="Enter coding score"
-                    required
-                  />
-                  <span className="input-unit">/ 100</span>
-                </div>
-                <small>Your coding assessment score</small>
-              </div>
-
-              {error && (
-                <div className="error-message" role="alert">
-                  <span>!</span>
-                  {error}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                className="predict-button"
-                disabled={loading}
-              >
-                {loading ? (
-                  <>
-                    <span className="spinner"></span>
-                    Analysing your profile...
-                  </>
-                ) : (
-                  <>
-                    Generate Prediction
-                    <span>↗</span>
-                  </>
-                )}
-              </button>
-
-              <p className="form-footnote">
-                ✦ Your inputs are sent to the connected ML prediction service.
-              </p>
-            </form>
+            <span className="predict-heading-symbol">✧</span>
           </div>
 
-          {/* RESULTS PANEL */}
-          <div className="panel result-panel">
-            <div className="panel-heading">
-              <div>
-                <div className="section-kicker">02 / AI ANALYSIS</div>
-                <h2>Prediction results</h2>
-                <p>Your placement insights will appear here.</p>
+          <form className="predict-form" onSubmit={handleSubmit}>
+
+            <div className="predict-field">
+              <div className="predict-field-heading">
+                <label htmlFor="cgpa">Academic CGPA</label>
+                <span>0 – 10</span>
               </div>
-              <div className="result-live">
-                <span></span> LIVE
+
+              <div className="predict-input-wrap">
+                <span>✦</span>
+                <input
+                  id="cgpa"
+                  type="number"
+                  name="cgpa"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  value={form.cgpa}
+                  onChange={handleChange}
+                  placeholder="Enter your CGPA"
+                  required
+                />
+                <small>/ 10</small>
               </div>
+
+              <p>Your current academic performance</p>
             </div>
 
-            {!result ? (
-              <div className="empty-result">
-                <div className="empty-graphic">
-                  <div className="empty-ring ring-one"></div>
-                  <div className="empty-ring ring-two"></div>
-                  <div className="empty-center">✧</div>
-                </div>
-
-                <h3>Ready to analyse?</h3>
-                <p>
-                  Complete your profile and run the AI prediction
-                  to discover your placement probability.
-                </p>
-
-                <div className="empty-steps">
-                  <div><span>01</span> Enter your details</div>
-                  <div><span>02</span> Run the prediction</div>
-                  <div><span>03</span> Explore your result</div>
-                </div>
+            <div className="predict-field">
+              <div className="predict-field-heading">
+                <label htmlFor="internships">Internships</label>
+                <span>WHOLE NUMBER</span>
               </div>
-            ) : (
-              <div className="prediction-result">
-                <div className="result-badge">
-                  ✦ PREDICTION GENERATED
-                </div>
 
-                <div
-                  className="probability-ring"
-                  style={{
-                    '--progress': `${percent * 3.6}deg`,
-                  }}
-                >
-                  <div className="probability-inner">
-                    <strong>{percent}%</strong>
-                    <span>PROBABILITY</span>
-                  </div>
-                </div>
+              <div className="predict-input-wrap">
+                <span>⌘</span>
+                <input
+                  id="internships"
+                  type="number"
+                  name="internships"
+                  min="0"
+                  step="1"
+                  value={form.internships}
+                  onChange={handleChange}
+                  placeholder="Number of internships"
+                  required
+                />
+                <small>COUNT</small>
+              </div>
 
-                <div className="result-label">
-                  <h3>{result.label}</h3>
-                  <p>Predicted placement outcome</p>
-                </div>
+              <p>Completed internships and experience</p>
+            </div>
 
-                <div className="result-meter">
-                  <div className="meter-heading">
-                    <span>Placement probability</span>
-                    <strong>{percent}%</strong>
-                  </div>
-                  <div className="meter-track">
-                    <div
-                      className="meter-fill"
-                      style={{ width: `${percent}%` }}
-                    ></div>
-                  </div>
-                </div>
+            <div className="predict-field">
+              <div className="predict-field-heading">
+                <label htmlFor="projects">Projects</label>
+                <span>WHOLE NUMBER</span>
+              </div>
 
-                <div className="result-details">
-                  <div>
-                    <span>Model version</span>
-                    <strong>{result.model_version || 'N/A'}</strong>
-                  </div>
-                  <div>
-                    <span>Analysis status</span>
-                    <strong className="success-text">Completed</strong>
-                  </div>
-                </div>
+              <div className="predict-input-wrap">
+                <span>◈</span>
+                <input
+                  id="projects"
+                  type="number"
+                  name="projects"
+                  min="0"
+                  step="1"
+                  value={form.projects}
+                  onChange={handleChange}
+                  placeholder="Number of projects"
+                  required
+                />
+                <small>COUNT</small>
+              </div>
 
-                <button
-                  className="reset-button"
-                  type="button"
-                  onClick={() => {
-                    setResult(null);
-                    setError('');
-                  }}
-                >
-                  ↻ Generate another prediction
-                </button>
+              <p>Technical and practical projects</p>
+            </div>
+
+            <div className="predict-field">
+              <div className="predict-field-heading">
+                <label htmlFor="coding_score">Coding Score</label>
+                <span>0 – 100</span>
+              </div>
+
+              <div className="predict-input-wrap">
+                <span>⌁</span>
+                <input
+                  id="coding_score"
+                  type="number"
+                  name="coding_score"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value={form.coding_score}
+                  onChange={handleChange}
+                  placeholder="Enter coding score"
+                  required
+                />
+                <small>/ 100</small>
+              </div>
+
+              <p>Your coding assessment score</p>
+            </div>
+
+            {error && (
+              <div className="predict-error" role="alert">
+                <span>!</span>
+                {error}
               </div>
             )}
-          </div>
-        </section>
 
-        {/* HOW IT WORKS */}
-        <section className="how-section" id="how-it-works">
-          <div className="how-heading">
+            <button
+              type="submit"
+              className="predict-submit"
+              disabled={loading}
+            >
+              {loading ? (
+                <>
+                  <span className="predict-spinner"></span>
+                  Analysing your profile...
+                </>
+              ) : (
+                <>
+                  Generate Prediction
+                  <span>↗</span>
+                </>
+              )}
+            </button>
+
+            <p className="predict-footnote">
+              ✦ Your inputs are sent to the connected ML prediction service.
+            </p>
+          </form>
+        </article>
+
+        {/* RESULTS */}
+        <article className="predict-panel predict-result-panel">
+          <div className="predict-panel-heading">
             <div>
-              <div className="section-kicker">THE PROCESS</div>
-              <h2>How it works</h2>
+              <span className="predict-section-label">02 / AI ANALYSIS</span>
+              <h2>Prediction results</h2>
+              <p>Your placement insights will appear here.</p>
             </div>
-            <p>From your profile to an AI-generated insight.</p>
+
+            <span className="predict-live">
+              <span></span> LIVE
+            </span>
           </div>
 
-          <div className="how-grid">
-            <div className="how-card">
-              <span className="how-number">01</span>
-              <div className="how-icon">⌘</div>
-              <h3>Input your data</h3>
-              <p>Provide your academic and technical profile.</p>
-            </div>
+          {!result ? (
+            <div className="predict-empty">
+              <div className="predict-empty-art">
+                <div></div>
+                <div></div>
+                <span>✧</span>
+              </div>
 
-            <div className="how-card">
-              <span className="how-number">02</span>
-              <div className="how-icon">✧</div>
-              <h3>ML processing</h3>
-              <p>Your data is sent to the trained ML prediction model.</p>
-            </div>
+              <h3>Ready to analyse?</h3>
 
-            <div className="how-card">
-              <span className="how-number">03</span>
-              <div className="how-icon">◈</div>
-              <h3>Get insights</h3>
-              <p>View the placement probability returned by the model.</p>
+              <p>
+                Complete your profile and run the AI prediction
+                to discover your placement probability.
+              </p>
+
+              <div className="predict-steps">
+                <div><span>01</span> Enter your details</div>
+                <div><span>02</span> Run the prediction</div>
+                <div><span>03</span> Explore your result</div>
+              </div>
             </div>
+          ) : (
+            <div className="predict-result">
+              <span className="predict-result-badge">
+                ✦ PREDICTION GENERATED
+              </span>
+
+              <div
+                className="predict-probability-ring"
+                style={{ '--progress': `${percent * 3.6}deg` }}
+              >
+                <div>
+                  <strong>{percent}%</strong>
+                  <span>PROBABILITY</span>
+                </div>
+              </div>
+
+              <div className="predict-result-label">
+                <h3>{result.label}</h3>
+                <p>Predicted placement outcome</p>
+              </div>
+
+              <div className="predict-meter">
+                <div>
+                  <span>Placement probability</span>
+                  <strong>{percent}%</strong>
+                </div>
+                <div className="predict-meter-track">
+                  <span style={{ width: `${percent}%` }}></span>
+                </div>
+              </div>
+
+              <div className="predict-result-details">
+                <div>
+                  <span>Model version</span>
+                  <strong>{result.model_version || 'N/A'}</strong>
+                </div>
+
+                <div>
+                  <span>Analysis status</span>
+                  <strong className="predict-success">Completed</strong>
+                </div>
+              </div>
+
+              <button
+                className="predict-reset"
+                type="button"
+                onClick={() => {
+                  setResult(null);
+                  setError('');
+                }}
+              >
+                ↻ Generate another prediction
+              </button>
+            </div>
+          )}
+        </article>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="predict-how">
+        <div className="predict-how-heading">
+          <div>
+            <span className="predict-section-label">THE PROCESS</span>
+            <h2>How it works</h2>
           </div>
-        </section>
+          <p>From your profile to an AI-generated insight.</p>
+        </div>
 
-        {/* FOOTER */}
-        <footer className="footer">
-          <div>NextStep<span>.</span> <small>AI CAREER INTELLIGENCE</small></div>
-          <p>
-            Demo project · Predictions are experimental and should not
-            be used for actual hiring or placement decisions.
-          </p>
-        </footer>
+        <div className="predict-how-grid">
+          <article className="predict-how-card">
+            <span className="predict-how-number">01</span>
+            <div>⌘</div>
+            <h3>Input your data</h3>
+            <p>Provide your academic and technical profile.</p>
+          </article>
 
-      </main>
-    </div>
+          <article className="predict-how-card">
+            <span className="predict-how-number">02</span>
+            <div>✧</div>
+            <h3>ML processing</h3>
+            <p>Your data is sent to the trained ML prediction model.</p>
+          </article>
+
+          <article className="predict-how-card">
+            <span className="predict-how-number">03</span>
+            <div>◈</div>
+            <h3>Get insights</h3>
+            <p>View the placement probability returned by the model.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer className="predict-footer">
+        <span>Campus Connect <i>·</i> Placement Predictor</span>
+        <p>
+          Demo project. Predictions are experimental and should not be
+          used for actual hiring or placement decisions.
+        </p>
+      </footer>
+    </main>
   );
 }

@@ -1,4 +1,6 @@
-import { Routes, Route, Link } from 'react-router-dom';
+
+import { Routes, Route, Link, useNavigate } from 'react-router-dom';
+
 import Home from '/pages/Home';
 import EventDetails from './pages/EventDetails';
 import CreateEvent from './pages/CreateEvent';
@@ -8,54 +10,75 @@ import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './AuthContext';
 import Predict from './pages/predict.jsx';
 
-
 export default function App() {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/', { replace: true });
+  };
 
   return (
     <>
-      <nav className='nav'>
-        <Link to='/'>Home</Link>
-        <Link to='/predict'>Placement Predictor</Link>
+      <nav className="nav">
+        <Link to="/">Home</Link>
 
-        {user && user.role === 'admin' && <Link to='/create'>Create Event</Link>}
-        <span className='spacer' />
+        <Link to="/predict">Placement Predictor</Link>
+
+        {user && user.role === 'admin' && (
+          <Link to="/create">Create Event</Link>
+        )}
+
+        <span className="spacer" />
+
         {user ? (
           <>
             <span>Hi, {user.name} ({user.role})</span>
-            <button className='link-button'
-  onClick={() => {
-    logout();
-    window.location.href = "/login";
-  }}
->
-  Logout
-</button>
+
+            <button
+              className="link-button"
+              onClick={handleLogout}
+            >
+              Logout
+            </button>
           </>
         ) : (
           <>
-            <Link to='/login'>Login</Link>
-            <Link to='/register'>Register</Link>
+            <Link to="/login">Login</Link>
+            <Link to="/register">Register</Link>
           </>
         )}
       </nav>
+
       <Routes>
-        <Route path='/' element={<Home />} />
-        <Route path='/events/:id' element={<EventDetails />} />
+        <Route path="/" element={<Home />} />
+
+        <Route path="/events/:id" element={<EventDetails />} />
+
         <Route
-          path='/create'
+          path="/create"
           element={
-            <ProtectedRoute role='admin'>
+            <ProtectedRoute role="admin">
               <CreateEvent />
             </ProtectedRoute>
           }
         />
-        <Route path='/login' element={<Login />} />
-        <Route path='/register' element={<Register />} />
-        <Route path='/predict' element={<Predict />} />
-        <Route path='*' element={<main className='container'><p>Page not found</p></main>} />
+
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        <Route path="/predict" element={<Predict />} />
+
+        <Route
+          path="*"
+          element={
+            <main className="container">
+              <p>Page not found</p>
+            </main>
+          }
+        />
       </Routes>
     </>
   );
 }
-
