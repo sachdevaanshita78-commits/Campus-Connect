@@ -359,3 +359,35 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none !important;
   .dashboard .how-grid { grid-template-columns: 1fr !important; }
   .dashboard .how-heading { align-items: flex-start !important; flex-direction: column !important; gap: 8px; }
 }
+
+/* Frontend text color fixes */
+
+/* Main page text */
+body,
+.container,
+.container p,
+.container span,
+.container label {
+  color: #39334f;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4 {
+  color: #292544;
+}
+
+/* Loading messages */
+.loading,
+.loading-text,
+.loader-text,
+.status-message {
+  color: #494460 !important;
+}
+
+/* Event and ticket messages */
+.container > p {
+  color: #494460 !important;
+}
