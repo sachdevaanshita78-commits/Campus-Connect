@@ -1,7 +1,7 @@
 
 import { Routes, Route, Link, useNavigate } from 'react-router-dom';
 
-import Home from '/pages/Home';
+import Home from './pages/home.jsx';
 import EventDetails from './pages/EventDetails';
 import CreateEvent from './pages/CreateEvent';
 import Login from './pages/Login';
